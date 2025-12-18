@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- 核心色板升级：青绿山水系 --- */
+  /* 背景基调：不再是死黑，而是深邃的青黑色 (玄青) */
+  --color-ink-950: #162528; 
+  /* 模块背景：深松石绿 (黛色) */
+  --color-ink-900: #152225; 
+  /* 辅助背景：更浅一点的青灰色 */
+  --color-ink-800: #1e2e32;
+  
+  /* 强调色：鎏金 (保持不变，与青色是绝配) */
+  --color-gold-500: #d4af37;
+  --color-gold-400: #e5c158;
+  --color-gold-900: #3a3215;
+  
+  /* 语义色：朱砂 (阳/吉) & 碧玉 (阴/平/凶) */
+  --color-cinnabar: #bc3e2a; 
+  --color-jade: #4a8a76;
+  
+  /* 文字：云母白 (略带暖色，护眼) */
+  --color-paper: #e6e0d6;
+
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  
+  /* 动画 */
+  --animate-unfold: unfold 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes unfold {
+  from { opacity: 0; max-height: 0; transform: scaleY(0.95); }
+  to { opacity: 1; max-height: 2000px; transform: scaleY(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 全局平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-paper);
+  font-family: var(--font-serif);
+  /* 背景纹理：叠加一层淡淡的山水云烟噪点 */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(74, 138, 118, 0.05), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(188, 62, 42, 0.03), transparent 25%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* 滚动条颜色适配青色 */
+::-webkit-scrollbar-track { background: var(--color-ink-950); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-800); border: 1px solid var(--color-ink-900); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold-900); }
